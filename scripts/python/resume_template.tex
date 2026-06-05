@@ -1,0 +1,198 @@
+\documentclass[10pt,a4paper,roman]{moderncv}
+\moderncvstyle{banking}
+\moderncvcolor{black}
+
+% character encoding and packages
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[colorlinks = true,
+            linkcolor = blue,
+            urlcolor  = blue,
+            citecolor = blue,
+            anchorcolor = blue]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+\setlength{\multicolsep}{-3.0pt}
+\setlength{\columnsep}{-1pt}
+\input{glyphtounicode}
+
+\hypersetup{pdfborder = 0 0 0}
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1.19in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.4in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+% adjust the page margins
+\usepackage{geometry}
+\geometry{
+ a4paper,
+ total={170mm,257mm},
+ left=17mm,
+ right=15mm,
+ top=20mm,
+ bottom=15mm,
+}
+
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{1.001\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \textbf{\small #2}\\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\newcommand*{\customcventry}[7][.25em]{
+  \begin{tabular}{@{}l} 
+    {\bfseries #4}
+  \end{tabular}
+  \hfill% move it to the right
+  \begin{tabular}{l@{}}
+     {\bfseries #5}
+  \end{tabular} \\
+  \begin{tabular}{@{}l} 
+    {\itshape #3}
+  \end{tabular}
+  \hfill% move it to the right
+  \begin{tabular}{l@{}}
+     {\itshape #2}
+  \end{tabular}
+  \ifx&#7&%
+  \else{\\%
+    \begin{minipage}{\maincolumnwidth}%
+      \small#7%
+    \end{minipage}}\fi%
+  \par\addvspace{#1}}
+
+\newcommand*{\customcvproject}[4][.25em]{
+  \begin{tabular}{@{}l} 
+    {\bfseries #2}
+  \end{tabular}
+  \hfill% move it to the right
+  \begin{tabular}{l@{}}
+     {\itshape #3}
+  \end{tabular}
+  \ifx&#4
+  \else{\\%
+    \begin{minipage}{\maincolumnwidth}%
+      \small#4%
+    \end{minipage}}\fi%
+  \par\addvspace{#1}}
+
+\setlength{\tabcolsep}{12pt}
+
+\begin{document}
+
+\begin{center}
+ \textbf{\huge {{ personal_info.full_name }} }
+\end{center}
+
+\vspace{0.1cm}
+\begin{center}
+\begin{tabular}{@{} l @{\hspace{1.2cm}} c @{\hspace{1cm}} c @{\hspace{1cm}} c @{}}
+ \faEnvelope\enspace \href{mailto:{{ personal_info.email }} }{\textcolor{blue}{ {{ personal_info.email }} }} & 
+ \faMobile\enspace {{ personal_info.phone }} & 
+ \faGithub\enspace \href{ {{ personal_info.github }} }{\textcolor{blue}{Github}} &
+ \faLinkedin\enspace \href{ {{ personal_info.linkedin }} }{\textcolor{blue}{LinkedIn}}
+\end{tabular}
+\end{center}
+
+\section{EDUCATION}
+{% for edu in education %}
+{\customcventry{ {{ edu.start_date }} -- {{ edu.end_date }} }{ {{ edu.degree }} }{ {{ edu.institution }} }{ {{ edu.location }} }{}{}}
+{% endfor %}
+
+\section{EXPERIENCE}
+{% for exp in experience %}
+{\customcvproject{ {{ exp.role }} | {{ exp.company }} }{ {{ exp.start_date }} - {{ exp.end_date }} }
+  {\begin{itemize}
+    {% for point in exp.bullet_points %}
+    \item {{ point.text }}
+    {% endfor %}
+  \end{itemize}}
+}
+{% endfor %}
+
+\section{PROJECTS}
+{% for project in projects %}
+{\customcvproject{ {{ project.name }} \href{ {{ project.link }} }{\color{blue}[Live Demo]}}{ {{ project.date }} }
+ {\begin{itemize}
+    {% for highlight in project.highlights %}
+    \item {{ highlight }}
+    {% endfor %}
+  \end{itemize}
+ }
+}
+{% endfor %}
+
+\section{SKILLS \& KNOWLEDGE AREAS}
+{\begin{itemize}
+    {% for skill_cat in skills %}
+    \item \textbf{ {{ skill_cat.category }} :} {{ skill_cat['items'] | join(', ') }}
+    {% endfor %}
+  \end{itemize}
+}
+
+\section{CERTIFICATIONS AND ACHIEVEMENTS}
+{\begin{itemize}
+  {% for cert in certifications %}
+  \item {{ cert.name }} -- \textbf{ {{ cert.issuer }} }. \href{ {{ cert.link }} }{\color{blue}[Link]}
+  {% endfor %}
+\end{itemize}
+}
+
+\end{document}

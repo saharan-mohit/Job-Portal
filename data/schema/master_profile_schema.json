@@ -1,0 +1,102 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Master Profile",
+  "type": "object",
+  "properties": {
+    "personal_info": {
+      "type": "object",
+      "properties": {
+        "full_name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "location": { "type": "string" },
+        "linkedin": { "type": "string", "format": "uri" },
+        "github": { "type": "string", "format": "uri" },
+        "website": { "type": "string", "format": "uri" }
+      },
+      "required": ["full_name", "email"]
+    },
+    "education": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "institution": { "type": "string" },
+          "degree": { "type": "string" },
+          "field_of_study": { "type": "string" },
+          "start_date": { "type": "string" },
+          "end_date": { "type": "string" },
+          "gpa": { "type": "string" },
+          "highlights": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": ["institution", "degree", "start_date"]
+      }
+    },
+    "experience": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "company": { "type": "string" },
+          "role": { "type": "string" },
+          "location": { "type": "string" },
+          "start_date": { "type": "string" },
+          "end_date": { "type": "string" },
+          "description": { "type": "string" },
+          "bullet_points": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": { "type": "string" },
+                "tags": { "type": "array", "items": { "type": "string" } },
+                "relevance_score": { "type": "number", "minimum": 0, "maximum": 1 }
+              },
+              "required": ["text"]
+            }
+          }
+        },
+        "required": ["company", "role", "start_date"]
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": { "type": "string" },
+          "items": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": ["category", "items"]
+      }
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "technologies": { "type": "array", "items": { "type": "string" } },
+          "link": { "type": "string", "format": "uri" },
+          "highlights": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": ["name", "description"]
+      }
+    },
+    "certifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "issuer": { "type": "string" },
+          "date": { "type": "string" },
+          "link": { "type": "string", "format": "uri" }
+        },
+        "required": ["name", "issuer"]
+      }
+    }
+  },
+  "required": ["personal_info", "experience", "skills"]
+}
